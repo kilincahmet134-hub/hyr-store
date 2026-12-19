@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0612">
+<title>HYR STORE</title>
+<style>
+:root{--bg:#0a0612;--bg2:#130b22;--card:#1a1030;--line:#2e1d52;--p:#7c3aed;--n:#c04dff;--t:#f5f0ff;--m:#a093c0;--ok:#22c55e;--err:#ef4444}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--t);font-family:system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;overflow-x:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+h2{font-size:18px;margin:22px 0 10px}h3{margin:0 0 10px}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;background:rgba(10,6,18,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{flex:1;font-weight:900;font-size:22px;letter-spacing:1.5px;background:linear-gradient(90deg,var(--p),var(--n));-webkit-background-clip:text;background-clip:text;color:transparent}
+main{max-width:760px;margin:0 auto;padding:6px 14px calc(96px + env(safe-area-inset-bottom));animation:in .25s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:rgba(19,11,34,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;font-size:10px;color:var(--m);cursor:pointer;text-decoration:none}.nav a .e{font-size:20px;line-height:1.1}.nav a.on{color:var(--n)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:13px;padding:12px 18px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--p),var(--n));box-shadow:0 4px 18px rgba(124,58,237,.38)}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.5;pointer-events:none}
+.btn.ghost{background:var(--card);border:1px solid var(--line);box-shadow:none;color:var(--t)}.btn.red{background:var(--err);box-shadow:none}.btn.sm{padding:8px 12px;font-size:13px;border-radius:10px}.btn.full{width:100%}.btn.big{padding:15px 20px;font-size:16px}
+input:not([type=checkbox]):not([type=file]),textarea,select{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;margin:5px 0 10px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--n);box-shadow:0 0 0 3px rgba(192,77,255,.2)}
+textarea{min-height:90px;resize:vertical}label{display:block;font-size:13px;color:var(--m)}input[type=file]{width:100%;margin:5px 0 10px;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin:8px 0;cursor:pointer}.item:active{border-color:var(--n)}
+.ic{width:64px;height:64px;border-radius:16px;object-fit:cover;flex:none;background:linear-gradient(135deg,var(--p),#2a1457);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:26px;color:#fff}
+.grow{flex:1;min-width:0}.grow b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+small,.muted{color:var(--m);font-size:12.5px;display:block;line-height:1.4}.muted{display:block}
+.scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.feat{flex:0 0 78%;max-width:300px;scroll-snap-align:start;background:linear-gradient(145deg,#2a1457,#150b2b);border:1px solid var(--line);border-radius:18px;padding:14px;cursor:pointer}
+.feat .ic{width:72px;height:72px;margin-bottom:10px}.feat b{display:block;font-size:16px}
+.tile{flex:0 0 92px;scroll-snap-align:start;text-align:center;cursor:pointer}.tile .ic{width:80px;height:80px;margin:auto;border-radius:20px}.tile b{display:block;font-size:13px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:20px;background:var(--card);border:1px solid var(--line);font-size:13px;cursor:pointer}.chip.on{background:linear-gradient(135deg,var(--p),var(--n));border-color:transparent;font-weight:700;color:#fff}
+.tag{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:8px;background:var(--line);margin-left:6px;vertical-align:middle}.tag.ok{background:rgba(34,197,94,.22);color:#86efac}.tag.nw{background:rgba(192,77,255,.28)}
+.empty{text-align:center;color:var(--m);padding:50px 16px}
+.warn{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.45);color:#fbbf24;border-radius:12px;padding:10px;font-size:12.5px;margin:10px 0;line-height:1.4}
+.errb{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.45);color:#fca5a5;border-radius:12px;padding:10px;font-size:13px;margin:10px 0;word-break:break-word}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.stats b{display:block;font-size:22px;color:var(--n)}
+table.kv{width:100%;font-size:13px;border-collapse:collapse}table.kv td{padding:7px 0;border-bottom:1px solid var(--line)}table.kv td:last-child{text-align:right;color:var(--m)}
+#sheet{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.65);display:none;align-items:flex-end}#sheet.on{display:flex}
+#sc{width:100%;max-height:92vh;overflow:auto;background:var(--bg2);border-radius:22px 22px 0 0;border-top:1px solid var(--n);padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-width:700px;margin:0 auto}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;margin:6px 0 12px}.seg span{flex:1;text-align:center;padding:9px 4px;border-radius:9px;font-size:13px;cursor:pointer;color:var(--m)}.seg span.on{background:linear-gradient(135deg,var(--p),var(--n));color:#fff;font-weight:700}
+.pv{width:64px;height:64px;border-radius:14px;object-fit:cover;margin-top:4px}.row{display:flex;gap:8px;flex-wrap:wrap}
+#toast{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;z-index:50;pointer-events:none}
+.tt{background:#261a4a;border:1px solid var(--n);border-radius:12px;padding:12px 14px;margin-bottom:8px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.5)}.tt.ok{border-color:var(--ok)}.tt.err{border-color:var(--err)}
+.big-ic{width:96px;height:96px;border-radius:24px;font-size:38px}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">HYR STORE</div><span id="adm" class="tag ok" style="display:none">YÖNETİCİ</span></header>
+<main id="v"></main>
+<nav class="nav" id="nav"></nav>
+<div id="sheet" onclick="if(event.target===this)closeSheet()"><div id="sc"></div></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* =============== Yardımcılar =============== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const size=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(1)+' MB';
+const date=t=>new Date(t).toLocaleDateString('tr-TR',{day:'2-digit',month:'short',year:'numeric'});
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'uygulama';
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}};
+const lsSet=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function toast(m,t=''){const d=document.createElement('div');d.className='tt '+t;d.textContent=m;$('#toast').appendChild(d);setTimeout(()=>d.remove(),4200)}
+function sheet(h){$('#sc').innerHTML=h;$('#sheet').classList.add('on')}
+function closeSheet(){$('#sheet').classList.remove('on')}
+
+/* =============== SHA-256 (saf JS: her ortamda aynı sonucu verir) =============== */
+const K=[],H0=[];(function(){const pr=[];for(let n=2;pr.length<64;n++){let p=true;for(let i=2;i*i<=n;i++)if(n%i===0){p=false;break}if(p)pr.push(n)}
+  pr.forEach(p=>K.push(Math.floor((Math.cbrt(p)%1)*4294967296)));pr.slice(0,8).forEach(p=>H0.push(Math.floor((Math.sqrt(p)%1)*4294967296)))})();
+function sha256(m){
+  const l=m.length,n=((l+9+63)>>6)<<6,b=new Uint8Array(n);b.set(m);b[l]=0x80;const dv=new DataView(b.buffer);dv.setUint32(n-4,(l*8)>>>0);dv.setUint32(n-8,Math.floor(l*8/4294967296));
+  const h=H0.slice(),w=new Uint32Array(64),r=(x,c)=>(x>>>c)|(x<<(32-c));
+  for(let o=0;o<n;o+=64){for(let i=0;i<16;i++)w[i]=dv.getUint32(o+i*4);
+    for(let i=16;i<64;i++){const a=w[i-15],c=w[i-2];w[i]=(w[i-16]+(r(a,7)^r(a,18)^(a>>>3))+w[i-7]+(r(c,17)^r(c,19)^(c>>>10)))>>>0}
+    let[a,b2,c,d,e,f,g,hh]=h;
+    for(let i=0;i<64;i++){const t1=(hh+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+w[i])>>>0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&b2)^(a&c)^(b2&c)))>>>0;hh=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b2;b2=a;a=(t1+t2)>>>0}
+    h[0]=(h[0]+a)>>>0;h[1]=(h[1]+b2)>>>0;h[2]=(h[2]+c)>>>0;h[3]=(h[3]+d)>>>0;h[4]=(h[4]+e)>>>0;h[5]=(h[5]+f)>>>0;h[6]=(h[6]+g)>>>0;h[7]=(h[7]+hh)>>>0}
+  const out=new Uint8Array(32),ov=new DataView(out.buffer);h.forEach((x,i)=>ov.setUint32(i*4,x));return out}
+const hex=u=>[...u].map(x=>x.toString(16).padStart(2,'0')).join('');
+const enc=s=>new TextEncoder().encode(s);
+const cat=(...a)=>{const t=new Uint8Array(a.reduce((s,x)=>s+x.length,0));let o=0;a.forEach(x=>{t.set(x,o);o+=x.length});return t};
+function stretch(secret,salt,iter=20000){const s=enc(secret);let h=sha256(cat(salt,s));for(let i=0;i<iter;i++)h=sha256(cat(h,salt,s));return hex(h)}
+const rndSalt=()=>crypto.getRandomValues(new Uint8Array(16));
+const fromHex=h=>Uint8Array.from(h.match(/../g).map(x=>parseInt(x,16)));
+const eqs=(a,b)=>{if(a.length!==b.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);return d===0};
+
+/* =============== Hesaplar ve yetkiler (bu cihazda) =============== */
+const adminRec=()=>lsGet('hyr_admin',null);
+const normE=s=>String(s||'').trim().toLowerCase(),normN=s=>String(s||'').trim().toLocaleLowerCase('tr');
+const currentSession=()=>{try{const x=JSON.parse(localStorage.getItem('hyr_session')||sessionStorage.getItem('hyr_session')||'null');if(x){const valid=x.role==='owner'?!!adminRec():x.role==='admin'?lsGet('hyr_admin_users',[]).some(u=>u.email===x.email):x.role==='backup'?lsGet('hyr_backup_account',null)?.email===x.email:false;if(valid)return x;localStorage.removeItem('hyr_session');sessionStorage.removeItem('hyr_session')}if(sessionStorage.getItem('hyr_sess')==='1'&&adminRec())return {role:'owner',email:adminRec().email};return null}catch{return null}};
+const isOwner=()=>{const s=currentSession();return !!s&&s.role==='owner'&&!!adminRec()};
+const isAdmin=()=>{const s=currentSession();return isOwner()||!!(s&&s.role==='admin'&&lsGet('hyr_admin_users',[]).some(x=>x.email===s.email))};
+const isBackup=()=>{const s=currentSession();return !!(s&&s.role==='backup'&&lsGet('hyr_backup_account',null)?.email===s.email)};
+const isPrivileged=()=>isOwner()||isAdmin();
+const myEmail=()=>currentSession()?.email||'';
+const canManageApp=a=>isOwner()||(isAdmin()&&a&&a.ownerEmail===myEmail());
+function setSession(role,email){const value=JSON.stringify({role,email});localStorage.setItem('hyr_session',value);sessionStorage.removeItem('hyr_session');sessionStorage.removeItem('hyr_sess')}
+function openAdminAuth(){
+  const rec=adminRec();
+  if(!rec){sheet(`<h3>Ana yönetici hesabını oluştur</h3><p class="muted">Bu hesap mağazanın tüm yönetim yetkilerine sahip olacak.</p><form id="f" autocomplete="off"><label>Gmail adresi</label><input name="email" type="email" required autocomplete="username"><label>Şifre (en az 8 karakter)</label><input name="pw" type="password" minlength="8" required autocomplete="new-password"><label>Yönetici kodu (en az 6 karakter)</label><input name="code" type="password" minlength="6" required><div id="e"></div><button class="btn full">Ana yönetici hesabını oluştur</button></form>`);
+    $('#f').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),b=e.target.querySelector('button'),er=m=>$('#e').innerHTML=`<div class="errb">${esc(m)}</div>`;
+      if(!/^[^@\s]+@gmail\.com$/i.test(f.email))return er('E-posta @gmail.com ile bitmeli');if(f.pw===f.code)return er('Şifre ve yönetici kodu farklı olmalı');
+      b.disabled=true;await new Promise(r=>setTimeout(r,20));const sp=rndSalt(),sc=rndSalt();lsSet('hyr_admin',{email:normE(f.email),sp:hex(sp),pw:stretch(f.pw,sp),sc:hex(sc),code:stretch(f.code,sc)});setSession('owner',normE(f.email));closeSheet();toast('Ana yönetici hesabı oluşturuldu','ok');boot('#/admin');setTimeout(promptRestoreBackup,500)};return}
+  sheet(`<h3>Ana yönetici girişi</h3><form id="f" autocomplete="off"><label>Gmail adresi</label><input name="email" type="email" required autocomplete="username"><label>Şifre</label><input name="pw" type="password" required autocomplete="current-password"><label>Yönetici kodu</label><input name="code" type="password" required><div id="e"></div><button class="btn full">Giriş yap</button></form>`);
+  $('#f').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),b=e.target.querySelector('button'),r=adminRec(),er=m=>$('#e').innerHTML=`<div class="errb">${esc(m)}</div>`;b.disabled=true;
+    const ok=r&&normE(f.email)===r.email&&eqs(stretch(f.pw,fromHex(r.sp)),r.pw)&&eqs(stretch(f.code,fromHex(r.sc)),r.code);
+    if(ok){setSession('owner',r.email);closeSheet();toast('Ana yönetici girişi başarılı','ok');boot('#/admin');setTimeout(promptRestoreBackup,500)}else{b.disabled=false;er('Giriş bilgileri hatalı')}};
+}
+function openAdminRegister(){sheet(`<h3>Admin hesabı oluştur</h3><p class="muted">E-posta adresini ve kendi belirlediğin şifreyi girerek Admin hesabını oluştur.</p><form id="af" autocomplete="off"><label>Gmail</label><input name="email" type="email" required autocomplete="username" placeholder="ornek@gmail.com"><label>Şifre (en az 8 karakter)</label><input name="pw" type="password" minlength="8" required autocomplete="new-password"><label>Şifreyi tekrar gir</label><input name="pw2" type="password" minlength="8" required autocomplete="new-password"><div id="ae"></div><button class="btn full">Admin hesabı oluştur</button></form>`);
+  $('#af').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),er=m=>$('#ae').innerHTML=`<div class="errb">${esc(m)}</div>`,b=e.target.querySelector('button'),email=normE(f.email);if(!/^[^@\s]+@gmail\.com$/i.test(email))return er('E-posta @gmail.com ile bitmeli');if(f.pw.length<8)return er('Şifre en az 8 karakter olmalı');if(f.pw!==f.pw2)return er('Şifreler aynı değil');const users=lsGet('hyr_admin_users',[]);if(users.some(x=>x.email===email)||adminRec()?.email===email)return er('Bu e-posta zaten kayıtlı');b.disabled=true;const salt=rndSalt();users.push({email,salt:hex(salt),pw:stretch(f.pw,salt),created:Date.now()});lsSet('hyr_admin_users',users);setSession('admin',email);closeSheet();toast('Admin hesabın oluşturuldu','ok');boot('#/admin')};}
+function openAdminLogin(){sheet(`<h3>Admin girişi</h3><form id="af" autocomplete="off"><label>Gmail</label><input name="email" type="email" required autocomplete="username"><label>Şifre</label><input name="pw" type="password" required autocomplete="current-password"><div id="ae"></div><button class="btn full">Giriş yap</button></form>`);$('#af').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),u=lsGet('hyr_admin_users',[]).find(x=>x.email===normE(f.email)),er=m=>$('#ae').innerHTML=`<div class="errb">${esc(m)}</div>`;if(!u||!eqs(stretch(f.pw,fromHex(u.salt)),u.pw))return er('E-posta veya şifre hatalı');setSession('admin',u.email);closeSheet();toast('Admin girişi başarılı','ok');boot('#/admin')};}
+function openBackupLogin(){const r=lsGet('hyr_backup_account',null);if(!r)return toast('Yedek hesabı henüz ana yönetici tarafından oluşturulmadı','err');sheet(`<h3>Yedek hesabı girişi</h3><p class="muted">Yedek hesabı normal kullanıcı gibi mağazayı kullanır ve yedekleri geri yükleyebilir.</p><form id="bf" autocomplete="off"><label>Gmail</label><input name="email" type="email" required><label>Şifre</label><input name="pw" type="password" required><div id="be"></div><button class="btn full">Giriş yap</button></form>`);$('#bf').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));if(normE(f.email)!==r.email||!eqs(stretch(f.pw,fromHex(r.salt)),r.pw))return $('#be').innerHTML='<div class="errb">E-posta veya şifre hatalı</div>';setSession('backup',r.email);closeSheet();toast('Yedek hesabına giriş yapıldı','ok');draw()};}
+function saveBackupAccount(){if(!isOwner())return toast('Yalnızca ana yönetici yapabilir','err');const email=normE($('#be_email')?.value),pw=$('#be_pw')?.value||'',pw2=$('#be_pw2')?.value||'';if(!/^[^@\s]+@gmail\.com$/i.test(email))return toast('E-posta @gmail.com ile bitmeli','err');if(pw.length<8||pw!==pw2)return toast('Şifreler aynı olmalı ve en az 8 karakter içermeli','err');const salt=rndSalt();lsSet('hyr_backup_account',{email,salt:hex(salt),pw:stretch(pw,salt)});toast('Yedek hesabı kaydedildi','ok');draw()}
+function promptRestoreBackup(){if(!isOwner()||apps.length)return;sheet(`<h3>🎮 Oyun yedeğini geri yükle</h3><p class="muted">Mağazada henüz oyun bulunmuyor. Önceden oluşturduğun yedek dosyasını seçerek oyunlarını geri getirebilirsin.</p><label>HYR STORE yedek dosyası (.json)</label><input id="backupFile" type="file" accept=".json,.gz,application/json,application/gzip"><button class="btn full" style="margin-top:12px" onclick="closeSheet();importBackup()">↥ Yedeği geri yükle</button><button class="btn ghost full" style="margin-top:8px" onclick="closeSheet()">Şimdilik geç</button></div>`)}
+function logout(){localStorage.removeItem('hyr_session');sessionStorage.removeItem('hyr_session');sessionStorage.removeItem('hyr_sess');toast('Çıkış yapıldı');boot('#/home')}
+
+/* =============== Depolama (IndexedDB: APK dosyaları büyük olduğu için) =============== */
+let dbp=null;
+const db=()=>dbp||(dbp=new Promise((ok,bad)=>{const r=indexedDB.open('hyr-basit',1);r.onupgradeneeded=()=>r.result.createObjectStore('apps',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)}));
+async function tx(mode,fn){const d=await db();return new Promise((ok,bad)=>{const t=d.transaction('apps',mode),r=fn(t.objectStore('apps'));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>bad(t.error);t.onabort=()=>bad(t.error||new Error('Kayıt iptal edildi'))})}
+const dbAll=()=>tx('readonly',s=>s.getAll()),dbPut=a=>tx('readwrite',s=>s.put(a)),dbDel=id=>tx('readwrite',s=>s.delete(id));
+let apps=[];
+const DEF_CATS=['Aksiyon','Macera','Korku','Strateji','Simülasyon','Minecraft','HTML Oyunları','Diğer Oyunlar','Yeni Eklenen Uygulamalar'];
+const cats=()=>lsGet('hyr_cats',DEF_CATS).filter(x=>x!=='Plants vs Zombies');
+const appCats=a=>{const raw=Array.isArray(a?.cats)?a.cats:(a?.cat?[a.cat]:[]);return raw.filter(c=>c&&c!=='Plants vs Zombies')};
+const catsLabel=a=>appCats(a).join(', ')||'Kategorisiz';
+const vis=()=>apps.filter(a=>a.published!==false);
+const hist=()=>lsGet('hyr_hist',{});
+
+/* =============== Sayfalar =============== */
+const icon=(a,c='')=>a.icon?`<img class="ic ${c}" src="${a.icon}" alt="">`:`<div class="ic ${c}">${esc((a.name||'?')[0].toUpperCase())}</div>`;
+const isNew=a=>Date.now()-a.ts<7*864e5;
+const itemRow=a=>`<div class="item" onclick="go('#/app/${a.id}')">${icon(a)}<div class="grow"><b>${esc(a.name)}${isNew(a)?'<span class="tag nw">YENİ</span>':''}</b><small>${esc(catsLabel(a))} • v${esc(a.ver||'1.0')}</small><small>${a.kind==='file'||a.kind==='html'?size(a.size):'Bağlantı'} • ${a.downloads||0} indirme</small></div></div>`;
+const go=h=>{location.hash=h};
+function renderNav(r){const it=[['home','Ana Sayfa','🏠'],['cats','Kategoriler','▦'],['search','Arama','🔍'],['downloads','İndirilenler','⬇'],['profile','Profil','👤']];if(isPrivileged())it.push(['admin',isOwner()?'Yönetici':'Admin','🛡']);
+  $('#nav').innerHTML=it.map(([k,l,e])=>`<a class="${r===k?'on':''}" onclick="go('#/${k}')"><span class="e">${e}</span>${l}</a>`).join('');$('#adm').style.display=isAdmin()?'inline-block':'none'}
+
+function pHome(){const v=vis();if(!v.length)return `<div class="empty"><div style="font-size:54px">🎮</div><h3>Henüz uygulama yok</h3><p>${isAdmin()?'Yönetici sekmesinden ilk uygulamayı ekle.':'Yönetici yeni uygulama eklediğinde burada görünür.'}</p></div>`;
+  const f=v.filter(a=>a.featured),n=[...v].sort((a,b)=>b.ts-a.ts).slice(0,10);
+  return `<div class="chips" style="margin-top:8px"><span class="chip" onclick="go('#/search')">🔍 Uygulama ara…</span></div>`+(f.length?`<h2>Popüler Oyunlar</h2><div class="scroll">${f.map(a=>`<div class="feat" onclick="go('#/app/${a.id}')">${icon(a)}<b>${esc(a.name)}</b><small>${esc(a.desc||a.cat||'')}</small></div>`).join('')}</div>`:'')+
+  `<h2>Yeni Eklenenler</h2><div class="scroll">${n.map(a=>`<div class="tile" onclick="go('#/app/${a.id}')">${icon(a)}<b>${esc(a.name)}</b><small>${a.downloads||0} indirme</small></div>`).join('')}</div><h2>Tüm Uygulamalar</h2>${[...v].sort((a,b)=>b.ts-a.ts).map(itemRow).join('')}`}
+let selCat='';
+function pCats(){const v=vis(),list=selCat?v.filter(a=>appCats(a).includes(selCat)):v;return `<h2>Kategoriler</h2><div class="chips"><span class="chip ${!selCat?'on':''}" onclick="selCat='';draw()">Hepsi</span>${cats().map(c=>`<span class="chip ${selCat===c?'on':''}" onclick="selCat=this.dataset.c;draw()" data-c="${esc(c)}">${esc(c)} (${v.filter(a=>appCats(a).includes(c)).length})</span>`).join('')}</div>${list.length?list.map(itemRow).join(''):'<div class="empty">Bu kategoride uygulama yok</div>'}`}
+let q='';
+function pSearch(){return `<input type="search" id="q" placeholder="Uygulama ara…" value="${esc(q)}" oninput="q=this.value;sr()" style="margin-top:10px"><div id="sr"></div>`}
+function sr(){const t=q.trim().toLowerCase(),l=vis().filter(a=>!t||a.name.toLowerCase().includes(t)||(a.desc||'').toLowerCase().includes(t));$('#sr').innerHTML=l.length?l.map(itemRow).join(''):'<div class="empty">Sonuç bulunamadı</div>'}
+function pDownloads(){const h=hist(),ids=Object.keys(h).sort((a,b)=>h[b].ts-h[a].ts),l=ids.map(i=>apps.find(a=>a.id===i)).filter(a=>a&&a.published!==false);
+  return `<h2>İndirilenler</h2>`+(l.length?l.map(a=>`<div class="item" onclick="go('#/app/${a.id}')">${icon(a)}<div class="grow"><b>${esc(a.name)}</b><small>${date(hist()[a.id].ts)} • v${esc(hist()[a.id].v)}</small>${hist()[a.id].v!==a.ver?`<small style="color:var(--n)">⬆ Yeni sürüm var: v${esc(a.ver)}</small>`:''}</div><button class="btn sm ${hist()[a.id].v!==a.ver?'':'ghost'}" onclick="event.stopPropagation();dl('${a.id}')">${hist()[a.id].v!==a.ver?'Güncelle':'Yeniden indir'}</button></div>`).join(''):'<div class="empty">Henüz bir şey indirmedin</div>')}
+function pProfile(){const sess=currentSession();let account='Normal kullanıcı',detail='Giriş gerekmez. Uygulamaları görebilir ve indirebilirsin.';if(isOwner()){account='Ana Yönetici';detail=myEmail()}else if(isAdmin()){account='Admin';detail=myEmail()}else if(isBackup()){account='Yedek hesabı';detail=myEmail()}
+  return `<h2>Profil</h2><div class="card"><b>${account}</b><small>${esc(detail)}</small>${sess?`<button class="btn ghost full" style="margin-top:10px" onclick="logout()">Çıkış yap</button>`:''}</div>
+  ${!sess?`<button class="btn full" onclick="openAdminRegister()">＋ Admin hesabı oluştur</button><button class="btn ghost full" style="margin-top:8px" onclick="openAdminLogin()">Admin girişi</button><button class="btn ghost full" style="margin-top:8px" onclick="openAdminAuth()">Ana yönetici girişi</button>`:''}
+  <h2>Yedekleme ve oyunları taşıma</h2><div class="card"><p class="muted">Bu bölüm bütün kullanıcılara açıktır. Arkadaşından aldığın HYR STORE yedeğini seçerek oyunları mağazana ekleyebilirsin. Sen de oyunlarını yedekleyip paylaşabilirsin.</p><button class="btn full" onclick="exportBackup()">⬇ TEK DOSYADA YEDEK OLUŞTUR</button><label style="margin-top:14px">Arkadaşından aldığın tek yedek dosyası (.json)</label><input id="backupFile" type="file" accept=".json,.gz,application/json,application/gzip"><button class="btn ghost full" onclick="importBackup()">↥ YEDEĞİ YÜKLE / OYUNLARI EKLE</button><small>Bütün oyunlar ve dosyaları tek bir .json yedek dosyasına kaydedilir. Mevcut diğer oyunların silinmez.</small></div>
+  ${isOwner()?`<h2>Yedek hesabı ayarları</h2><div class="card"><p class="muted">Yedek hesabında kullanılacak Gmail ve şifreyi burada belirle.</p><label>Yedek hesabı Gmail</label><input id="be_email" type="email" value="${esc(lsGet('hyr_backup_account',{})?.email||'')}" placeholder="yedek@gmail.com"><label>Şifre (en az 8 karakter)</label><input id="be_pw" type="password" placeholder="Yeni şifre"><label>Şifreyi tekrar gir</label><input id="be_pw2" type="password" placeholder="Şifreyi tekrar gir"><button class="btn full" onclick="saveBackupAccount()">Yedek hesabını kaydet</button></div>`:''}
+  <h2>Hakkında</h2><div class="card"><table class="kv"><tr><td>Uygulama</td><td>HYR STORE</td></tr><tr><td>Sürüm</td><td>1.0 (cihaz içi)</td></tr><tr><td>Dil</td><td>Türkçe</td></tr></table></div><div class="warn">Hesaplar ve oyunlar bu cihazda saklanır. Başka telefona taşımak için yedek dosyası gerekir. E-posta adresleri doğrulanmaz; yalnızca @gmail.com biçimi kontrol edilir.</div>`}
+function pApp(id){const a=apps.find(x=>x.id===id);if(!a||(a.published===false&&!isAdmin()))return '<div class="empty">Uygulama bulunamadı</div>';const h=hist()[a.id],upd=h&&h.v!==a.ver,hasInstall=!!(a.apkBlob||a.kind==='file'||a.kind==='link');
+  return `<div style="display:flex;gap:14px;align-items:center;margin:14px 0">${icon(a,'big-ic')}<div class="grow"><h3 style="margin:0;white-space:normal">${esc(a.name)}</h3><small>${esc(catsLabel(a))}</small>${a.published===false?'<span class="tag">TASLAK</span>':''}</div></div>
+  <button class="btn big full" onclick="dl('${a.id}')">⬇ ${hasInstall?(upd?'GÜNCELLE':'APK DOSYASINI İNDİR / KUR'):'HTML DOSYASINI İNDİR'}</button>
+  <div class="warn">${hasInstall?'APK İndirilenler klasörüne kaydedilir. Kurulum ekranını açmak için Android bildirimine veya indirilen APK dosyasına dokun. Kurulumu sen onaylarsın.':'Bu kayıtta yalnızca HTML dosyası var. Android kurulum ekranı için yönetici panelinden bu uygulamaya ait gerçek APK dosyasını da eklemelisin.'}</div>
+  <h2>Hakkında</h2><div class="card" style="white-space:pre-wrap;line-height:1.5">${esc(a.desc||'Açıklama yok.')}</div>
+  <h2>Bilgiler</h2><div class="card"><table class="kv"><tr><td>Kategoriler</td><td>${esc(catsLabel(a))}</td></tr><tr><td>Sürüm</td><td>${esc(a.ver||'1.0')}</td></tr><tr><td>Dosya boyutu</td><td>${a.apkBlob?size(a.apkSize||a.apkBlob.size):a.kind==='file'||a.kind==='html'?size(a.size):'Bağlantıdan'}</td></tr><tr><td>Eklenme</td><td>${date(a.ts)}</td></tr><tr><td>Son güncelleme</td><td>${date(a.upd||a.ts)}</td></tr><tr><td>İndirme</td><td>${a.downloads||0}</td></tr></table></div>
+  ${canManageApp(a)?`<div class="row" style="margin-top:12px"><button class="btn ghost" onclick="openForm('${a.id}')">✎ Düzenle</button><button class="btn red" onclick="removeApp('${a.id}')">🗑 Sil</button></div>`:''}`}
+function pAdmin(){if(!isPrivileged())return `<div class="empty"><div style="font-size:48px">🔒</div><h3>Yetkisiz</h3><p>Bu bölüm Admin hesabına açıktır.</p><button class="btn" onclick="openAdminLogin()">Admin girişi</button></div>`;
+  const owned=isOwner()?apps:[...apps].filter(a=>a.ownerEmail===myEmail()),tot=owned.reduce((s,a)=>s+(a.downloads||0),0);
+  return `<h2>${isOwner()?'Ana Yönetici Paneli':'Admin Paneli'}</h2><div class="stats"><div><b>${owned.length}</b><small>${isOwner()?'Toplam':'Eklediğim'} oyun</small></div><div><b>${tot}</b><small>İndirme</small></div><div><b>${owned.filter(a=>a.published!==false).length}</b><small>Yayında</small></div></div>
+  <button class="btn big full" style="margin:12px 0" onclick="openForm()">＋ YENİ UYGULAMA EKLE</button>
+  <h2>Uygulamalar</h2>${owned.length?[...owned].sort((a,b)=>b.ts-a.ts).map(a=>`<div class="card"><div style="display:flex;gap:10px;align-items:center;cursor:pointer" onclick="go('#/app/${a.id}')">${icon(a)}<div class="grow"><b>${esc(a.name)}<span class="tag ${a.published!==false?'ok':''}">${a.published!==false?'YAYINDA':'TASLAK'}</span></b><small>v${esc(a.ver||'1.0')} • ${esc(catsLabel(a))} • ${a.downloads||0} indirme</small>${isOwner()?`<small>Ekleyen: ${esc(a.ownerEmail||'Ana yönetici')}</small>`:''}</div></div>
+  <div class="row" style="margin-top:10px"><button class="btn ghost sm" onclick="openForm('${a.id}')">✎ Düzenle</button><button class="btn ghost sm" onclick="patch('${a.id}',{published:${a.published===false}})">${a.published!==false?'Yayından kaldır':'Yayınla'}</button>${canManageApp(a)?`<button class="btn ghost sm" onclick="patch('${a.id}',{featured:${!a.featured}})">${a.featured?'Popülerlerden çıkar':'Popüler Oyunlara ekle'}</button>`:''}<button class="btn red sm" onclick="removeApp('${a.id}')">🗑 Sil</button></div></div>`).join(''):'<div class="empty">Henüz sana ait uygulama eklenmedi</div>'}
+  ${isOwner()?`<h2>Kategoriler</h2><div class="card">${cats().map((c,i)=>`<div class="row" style="align-items:center;margin-bottom:8px"><b class="grow">${esc(c)}</b><button class="btn ghost sm" onclick="catEdit(${i})">Düzenle</button><button class="btn red sm" onclick="catDel(${i})">Sil</button></div>`).join('')}<div class="row"><input id="nc" placeholder="Yeni kategori" style="margin:0;flex:1"><button class="btn sm" onclick="catAdd()">Ekle</button></div></div>
+  <h2>Yedekleme ve taşıma</h2><div class="card"><p class="muted">Oyunları ve dosyalarını tek yedek dosyasında sakla.</p><button class="btn full" onclick="exportBackup()">⬇ Yedek dosyası oluştur</button><label style="margin-top:14px">Yedeği geri yükle</label><input id="backupFile" type="file" accept=".json,.gz,application/json,application/gzip"><button class="btn ghost full" onclick="importBackup()">↥ Yedeği geri yükle</button><small>Yedek dosyasındaki oyunlar mevcut oyunlarını silmeden eklenir.</small></div>`:''}
+  <button class="btn ghost full" style="margin-top:16px" onclick="logout()">Çıkış yap</button>`}
+
+/* =============== Yönlendirme =============== */
+function draw(){const [r,id]=(location.hash.slice(2)||'home').split('/');const m={home:pHome,cats:pCats,search:pSearch,downloads:pDownloads,profile:pProfile,admin:pAdmin};
+  $('#v').innerHTML=r==='app'?pApp(id):(m[r]||pHome)();renderNav(r==='app'?'home':r);if(r==='search')sr();window.scrollTo(0,0)}
+async function boot(h){if(h)location.hash=h;try{const raw=await dbAll();apps=raw.map(a=>{const ac=appCats(a);const normalized={...a,cats:ac,cat:ac[0]||''};if(JSON.stringify(a.cats|| (a.cat?[a.cat]:[]))!==JSON.stringify(ac)||a.cat!==normalized.cat)dbPut(normalized).catch(()=>{});return normalized}).sort((a,b)=>b.ts-a.ts)}catch(e){apps=[];toast('Depolama açılamadı: '+e.message,'err')}draw()}
+window.addEventListener('hashchange',draw);
+
+/* =============== HTML to APK Builder AndroidAPI indirme desteği =============== */
+/* Builder'ın belgelenmiş API'si APK'yı İndirilenler'e kaydeder.
+   downloadResult yalnızca kaydetme sonucunu bildirir; Package Installer açma API'si değildir. */
+function nativeDownloadApk(blob, filename){
+  return new Promise((resolve,reject)=>{
+    const api=window.AndroidAPI;
+    if(!api || typeof api.downloadBlobUrl!=='function'){
+      reject(new Error('AndroidAPI indirme desteği bulunamadı; normal indirme kullanılacak.'));
+      return;
+    }
+    const blobUrl=URL.createObjectURL(blob);
+    let settled=false;
+    const cleanup=()=>{
+      window.removeEventListener('downloadResult',onResult);
+      window.removeEventListener('blobDownloadError',onBlobError);
+      clearTimeout(timer);
+      URL.revokeObjectURL(blobUrl);
+    };
+    const finish=(err,value)=>{
+      if(settled)return;
+      settled=true;cleanup();
+      err?reject(err):resolve(value);
+    };
+    const onResult=e=>{
+      const d=e.detail||{};
+      if(d.fileName && d.fileName!==filename)return;
+      if(d.success)finish(null,d);
+      else finish(new Error(d.error||'APK İndirilenler klasörüne kaydedilemedi.'));
+    };
+    const onBlobError=e=>{
+      const d=e.detail||{};
+      finish(new Error(d.message||'APK dosyası Android indirme sistemine aktarılamadı.'));
+    };
+    const timer=setTimeout(()=>finish(new Error('Android indirme işlemi zaman aşımına uğradı.')),60000);
+    window.addEventListener('downloadResult',onResult);
+    window.addEventListener('blobDownloadError',onBlobError);
+    try{
+      api.downloadBlobUrl(blobUrl,filename,'application/vnd.android.package-archive');
+    }catch(e){
+      finish(new Error(e && e.message ? e.message : 'Android indirme çağrısı başarısız.'));
+    }
+  });
+}
+/* =============== Android yerel APK kurulum köprüsü =============== */
+/*
+  ÖNEMLİ:
+  HTML tek başına Android Package Installer'ı açamaz.
+  HYR STORE'u paketleyen Android WebView uygulamasına, aşağıdaki sözleşmeye
+  uyan @JavascriptInterface metodu eklenmelidir:
+      AndroidAPI.installDownloadedApk(fileName)
+  Metot, Downloads klasöründeki dosyayı bulup FileProvider URI'si ile
+  ACTION_VIEW / application/vnd.android.package-archive başlatmalıdır.
+  Dönüş: OPENED | PERMISSION_REQUIRED | ERROR
+*/
+function nativeInstallDownloadedApk(fileName){
+  const api=window.AndroidAPI;
+  if(!api || typeof api.installDownloadedApk!=='function') return 'BRIDGE_MISSING';
+  try{
+    const result=api.installDownloadedApk(fileName);
+    if(result==='OPENED'||result==='PERMISSION_REQUIRED') return result;
+    return 'ERROR';
+  }catch(e){
+    console.error('APK kurulum köprüsü hatası:',e);
+    return 'ERROR';
+  }
+}
+/* =============== İndirme =============== */
+async function dl(id){
+  const a=apps.find(x=>x.id===id);if(!a)return;
+  const hasApk=!!a.apkBlob||a.kind==='file',isHtml=a.kind==='html'||a.kind==='htmlfile';
+  const name=slug(a.name)+'-v'+slug(a.ver||'1')+(hasApk?'.apk':'.html');
+  let downloadBlob=null;
+  if(a.apkBlob){
+    downloadBlob=new Blob([a.apkBlob],{type:'application/vnd.android.package-archive'});
+    if(downloadBlob.size!==(a.apkSize||a.apkBlob.size))return toast('APK dosyası bozulmuş görünüyor; yönetici yeniden eklemeli','err');
+  }else if(a.kind==='file'||isHtml){
+    downloadBlob=new Blob([a.blob],{type:isHtml?'text/html;charset=utf-8':'application/vnd.android.package-archive'});
+    if(downloadBlob.size!==a.size)return toast('Dosya bozulmuş görünüyor; yönetici uygulamayı yeniden eklemeli','err');
+    if(isHtml)downloadBlob=null;
+  }
+
+  /* APK: Builder'ın gerçek AndroidAPI indirme metodunu kullan.
+     İndirme tamamlanma olayı gelmeden indirme geçmişine başarı yazma. */
+  if(hasApk&&downloadBlob&&window.AndroidAPI&&typeof window.AndroidAPI.downloadBlobUrl==='function'){
+    try{
+      toast('APK İndirilenler klasörüne kaydediliyor…');
+      await nativeDownloadApk(downloadBlob,name);
+      try{a.downloads=(a.downloads||0)+1;await dbPut(a)}catch{}
+      const h=hist();h[a.id]={v:a.ver,ts:Date.now()};lsSet('hyr_hist',h);
+      toast('APK İndirilenler klasörüne kaydedildi. Kurmak için Android bildirimine veya dosyaya dokun.','ok');
+      if(location.hash.startsWith('#/app/'))draw();
+    }catch(e){
+      toast('Android indirmesi başarısız: '+(e.message||e),'err');
+    }
+    return;
+  }
+
+  /* WebView dışı veya AndroidAPI bulunmayan ortamlarda mevcut indirme davranışını koru. */
+  const l=document.createElement('a');
+  if(a.apkBlob||a.kind==='file'||isHtml){
+    const b=downloadBlob||new Blob([a.blob],{type:isHtml?'text/html;charset=utf-8':'application/vnd.android.package-archive'});
+    l.href=URL.createObjectURL(b);l.download=name;
+  }else{l.href=a.url;l.download=name;l.rel='noopener'}
+  document.body.appendChild(l);l.click();
+  setTimeout(()=>{if(a.kind==='file'||isHtml||a.apkBlob)URL.revokeObjectURL(l.href);l.remove()},8000);
+  try{a.downloads=(a.downloads||0)+1;await dbPut(a)}catch{}
+  const h=hist();h[a.id]={v:a.ver,ts:Date.now()};lsSet('hyr_hist',h);
+  toast(hasApk?'APK indirildi. Kurmak için Android bildirimine veya İndirilenler klasöründeki dosyaya dokun.':isHtml?'HTML dosyası indirildi. Android kurulum ekranı için bu uygulamaya APK da eklenmeli.':'İndirme başladı. Bitince indirilen APK dosyasına dokunup kur.','ok');
+  if(location.hash.startsWith('#/app/'))draw();
+}
+/* =============== Yerel yedekleme / geri yükleme =============== */
+async function blobToDataURL(blob){
+  if(!blob)return null;
+  return await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error||new Error('Dosya okunamadı'));r.readAsDataURL(blob)})
+}
+function dataURLToBlob(data){
+  if(!data)return null;
+  const m=String(data).match(/^data:([^;,]*)(;base64)?,(.*)$/s);
+  if(!m)throw new Error('Yedekte bozuk dosya verisi var');
+  const mime=m[1]||'application/octet-stream';
+  if(m[2]){const raw=atob(m[3]),u=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)u[i]=raw.charCodeAt(i);return new Blob([u],{type:mime})}
+  return new Blob([decodeURIComponent(m[3])],{type:mime});
+}
+let backupExportBusy=false;
+async function exportBackup(){
+  if(backupExportBusy)return toast('Yedek zaten hazırlanıyor, lütfen bekle.');
+  backupExportBusy=true;
+  try{
+    if(typeof CompressionStream==='undefined')throw new Error('Bu Android WebView sıkıştırmalı yedeklemeyi desteklemiyor. Lütfen Chrome ile açmayı dene.');
+    toast('Yedek hazırlanıyor…');
+    const list=await dbAll();
+    const encoder=new TextEncoder();
+    // JSON'u tek dev metin olarak bellekte tutma. JSON parçalarını gzip akışına
+    // sırayla gönder; yalnızca sıkıştırılmış çıktı parçaları bellekte birikir.
+    const cs=new CompressionStream('gzip');
+    const reader=cs.readable.getReader();
+    const compressedParts=[];
+    const pump=(async()=>{
+      while(true){
+        const {value,done}=await reader.read();
+        if(done)break;
+        compressedParts.push(value);
+      }
+    })();
+    const writer=cs.writable.getWriter();
+    const createdAt=new Date().toISOString();
+    await writer.write(encoder.encode('{"format":"HYR_STORE_BACKUP","version":1,"createdAt":'+JSON.stringify(createdAt)+',"apps":['));
+    for(let i=0;i<list.length;i++){
+      const a=list[i],x={...a};
+      if(x.blob instanceof Blob)x.blobData=await blobToDataURL(x.blob);
+      delete x.blob;
+      if(x.apkBlob instanceof Blob)x.apkBlobData=await blobToDataURL(x.apkBlob);
+      delete x.apkBlob;
+      const json=(i?',':'')+JSON.stringify(x);
+      await writer.write(encoder.encode(json));
+      // Serbest bırakılan yerel değişkenler sonraki turda GC'ye uygun olur.
+      delete x.blobData;delete x.apkBlobData;
+      toast('Yedek hazırlanıyor… '+(i+1)+'/'+list.length);
+      await new Promise(resolve=>setTimeout(resolve,0));
+    }
+    await writer.write(encoder.encode('],"categories":'+JSON.stringify(cats())+',"history":'+JSON.stringify(hist())+'}'));
+    await writer.close();
+    await pump;
+    const blob=new Blob(compressedParts,{type:'application/gzip'});
+    const url=URL.createObjectURL(blob),link=document.createElement('a');
+    link.href=url;link.download='HYR_STORE_YEDEK_'+new Date().toISOString().slice(0,10)+'.json.gz';
+    document.body.appendChild(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),120000);
+    toast('Tek dosyalık yedek hazırlandı ✓','ok');
+  }catch(e){toast('Yedek oluşturulamadı: '+(e.message||e),'err')}
+  finally{backupExportBusy=false}
+}
+async function importBackup(){
+  
+  const f=$('#backupFile')?.files?.[0];if(!f)return toast('Önce yedek JSON dosyasını seç','err');
+  if(f.size>250*1024*1024)return toast('Yedek çok büyük (250 MB sınırı)','err');
+  if(!confirm('Yedekteki oyunlar mağazana eklenecek. Aynı ID’ye sahip oyunlar yedekteki sürümle güncellenecek; diğer mevcut oyunların korunacak. Devam edilsin mi?'))return;
+  try{
+    let backupText;
+    const head=new Uint8Array(await f.slice(0,2).arrayBuffer());
+    if(head.length===2&&head[0]===0x1f&&head[1]===0x8b){
+      if(typeof DecompressionStream==='undefined')throw new Error('Bu Android WebView sıkıştırılmış yedeği açamıyor. Lütfen uygulamayı güncelle veya Chrome ile dene.');
+      backupText=await new Response(f.stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    }else backupText=await f.text();
+    const data=JSON.parse(backupText);
+    if(data.format!=='HYR_STORE_BACKUP'||data.version!==1||!Array.isArray(data.apps))throw new Error('Bu dosya geçerli bir HYR STORE yedeği değil');
+    const restored=[];
+    for(const item of data.apps){
+      if(!item||!item.id||!item.name)continue;
+      const x={...item};if(x.blobData){x.blob=dataURLToBlob(x.blobData);delete x.blobData}if(x.apkBlobData){x.apkBlob=dataURLToBlob(x.apkBlobData);delete x.apkBlobData}restored.push(x)
+    }
+    const dbx=await db();
+    await new Promise((resolve,reject)=>{const t=dbx.transaction('apps','readwrite'),st=t.objectStore('apps');for(const x of restored)st.put(x);t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error||new Error('Geri yükleme iptal edildi'))});
+    if(Array.isArray(data.categories)){const merged=[...new Set([...cats(),...data.categories.filter(c=>c!=='Plants vs Zombies')])];lsSet('hyr_cats',merged)}
+    if(data.history&&typeof data.history==='object')lsSet('hyr_hist',{...hist(),...data.history});
+    toast(restored.length+' oyun mağazana eklendi ✓','ok');await boot(isPrivileged()?'#/admin':'#/home');
+  }catch(e){toast('Yedek geri yüklenemedi: '+(e.message||e),'err')}
+}
+
+
+/* =============== Siteyle birlikte gelen hazır yedek (GitHub Pages) =============== */
+const BUNDLED_BACKUP='HYR_STORE_YEDEK.json.gz';
+const BUNDLED_VERSION='2026-12-19T10:25:21.265Z';
+async function restoreBundledBackup(){
+  if(lsGet('hyr_bundled_done',null)===BUNDLED_VERSION)return;
+  try{
+    const res=await fetch(BUNDLED_BACKUP,{cache:'no-cache'});
+    if(!res.ok)return;
+    const text=await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).text();
+    const data=JSON.parse(text);
+    if(data.format!=='HYR_STORE_BACKUP'||data.version!==1||!Array.isArray(data.apps))return;
+    const restored=[];
+    for(const item of data.apps){
+      if(!item||!item.id||!item.name)continue;
+      const x={...item};if(x.blobData){x.blob=dataURLToBlob(x.blobData);delete x.blobData}if(x.apkBlobData){x.apkBlob=dataURLToBlob(x.apkBlobData);delete x.apkBlobData}restored.push(x)
+    }
+    const dbx=await db();
+    await new Promise((resolve,reject)=>{const t=dbx.transaction('apps','readwrite'),st=t.objectStore('apps');for(const x of restored)st.put(x);t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error||new Error('Yükleme iptal edildi'))});
+    if(Array.isArray(data.categories))lsSet('hyr_cats',[...new Set([...cats(),...data.categories.filter(c=>c!=='Plants vs Zombies')])]);
+    if(data.history&&typeof data.history==='object')lsSet('hyr_hist',{...hist(),...data.history});
+    lsSet('hyr_bundled_done',BUNDLED_VERSION);
+    await boot(location.hash||'#/home');
+  }catch(e){console.error('Hazır yedek yüklenemedi:',e)}
+}
+
+/* =============== Yönetici işlemleri =============== */
+let F={mode:'file',file:null,htmlFile:null,apkFile:null,code:null,icon:null,rec:null};
+function openForm(id){
+  if(!isPrivileged())return toast('Admin girişi gerekli','err');
+  const r=id?apps.find(a=>a.id===id):null;if(r&&!canManageApp(r))return toast('Bu oyunu yalnızca ekleyen hesap düzenleyebilir','err');F={mode:r?.kind==='link'?'link':r?.kind==='htmlfile'?'htmlfile':r?.kind==='html'?'html':'file',file:null,htmlFile:null,apkFile:null,code:null,icon:null,rec:r};
+  sheet(`<h3>${r?'Uygulamayı düzenle':'Yeni uygulama ekle'}</h3>
+  <label>Uygulama adı *</label><input id="n" maxlength="60" value="${esc(r?.name||'')}" placeholder="HYR Granny">
+  <label>Kategoriler (birden fazla seçebilirsin) *</label><div class="card" id="categoryPicks" style="max-height:190px;overflow:auto;margin:4px 0 10px">${cats().map(c=>`<label style="display:flex;align-items:center;gap:9px;padding:6px 0;color:var(--t)"><input type="checkbox" class="catPick" value="${esc(c)}" ${(appCats(r||{}).includes(c))?'checked':''}>${esc(c)}</label>`).join('')}</div>
+  <label>Sürüm numarası</label><input id="vv" maxlength="20" value="${esc(r?.ver||'1.0')}">
+  <label>Açıklama</label><textarea id="d" maxlength="1500">${esc(r?.desc||'')}</textarea>
+  <label>Simge (resim)${r?' — değiştirmek için seç':''}</label><input type="file" id="i" accept="image/*"><div id="ip">${r?.icon?`<img class="pv" src="${r.icon}">`:''}</div>
+  <label style="margin-top:6px">Uygulama dosyası nasıl eklenecek?</label>
+  <div class="seg" id="seg"><span data-m="file" class="${F.mode==='file'?'on':''}">APK dosyası</span><span data-m="htmlfile" class="${F.mode==='htmlfile'?'on':''}">HTML dosyası seç</span><span data-m="html" class="${F.mode==='html'?'on':''}">HTML kodu yapıştır</span><span data-m="link" class="${F.mode==='link'?'on':''}">İnternet bağlantısı</span></div>
+  <div id="m-file" style="display:${F.mode==='file'?'block':'none'}"><input type="file" id="f" accept=".apk,application/vnd.android.package-archive"><small id="fi">${r&&r.kind==='file'?'Mevcut: '+size(r.size)+' (değiştirmek için yeni dosya seç)':'APK dosyasını seç.'}</small></div>
+  <div id="m-htmlfile" style="display:${F.mode==='htmlfile'?'block':'none'}"><label>HTML dosyanı seç *</label><input type="file" id="hf" accept=".html,.htm,text/html"><small id="hfi">${r&&r.kind==='htmlfile'?'Mevcut HTML dosyası kayıtlı (değiştirmek için yeni dosya seç).':'Telefonundan veya bilgisayarından .html dosyanı doğrudan seç.'}</small></div>
+  <div id="m-html" style="display:${F.mode==='html'?'block':'none'}"><label>HTML kodunu buraya yapıştır *</label><textarea id="htmlcode" rows="12" placeholder="${r?.kind==='html'?'Mevcut HTML kodunu değiştirmek için yeni kodun tamamını buraya yapıştır.':'<!DOCTYPE html>\n<html>\n...'}"></textarea><small>HTML dosyanın tüm kodunu yapıştır. Android'e kurulabilir olması için aşağıdaki APK dosyasını da ekle.</small></div>
+  <div class="card" style="margin-top:10px"><label>Android kurulum dosyası (APK) — isteğe bağlı ama kurulum için gerekli</label><input type="file" id="af" accept=".apk,application/vnd.android.package-archive"><small id="afi">${r?.apkBlob?'Mevcut APK kayıtlı (değiştirmek için yeni APK seç).':'HTML uygulamanın Android Studio ile oluşturulmuş gerçek .apk dosyasını seç. APK olmadan yalnızca HTML indirilir.'}</small></div>
+  <div id="m-link" style="display:${F.mode==='link'?'block':'none'}"><input type="url" id="u" value="${esc(r?.url||'')}" placeholder="https://.../uygulama.apk" inputmode="url" autocapitalize="off"></div>
+  <div id="err"></div><div class="row" style="margin-top:10px"><button class="btn grow" style="flex:1" id="save" onclick="saveApp()">${r?'Kaydet':'Ekle ve yayınla'}</button><button class="btn ghost" onclick="closeSheet()">Vazgeç</button></div>`);
+  $('#seg').onclick=e=>{const s=e.target.closest('[data-m]');if(!s)return;F.mode=s.dataset.m;document.querySelectorAll('#seg span').forEach(x=>x.classList.toggle('on',x===s));$('#m-file').style.display=F.mode==='file'?'block':'none';$('#m-html').style.display=F.mode==='html'?'block':'none';$('#m-htmlfile').style.display=F.mode==='htmlfile'?'block':'none';$('#m-link').style.display=F.mode==='link'?'block':'none'};
+  $('#f').onchange=async e=>{const f=e.target.files[0];F.file=null;if(!f)return;
+    try{if(!/\.apk$/i.test(f.name))throw new Error('"'+f.name+'" bir APK dosyası değil (.apk ile bitmeli)');
+      const h=new Uint8Array(await f.slice(0,4).arrayBuffer());if(h[0]!==0x50||h[1]!==0x4b)throw new Error('Bu geçerli bir APK değil (bozuk veya başka tür dosya)');
+      F.file=f;$('#fi').textContent='✓ '+f.name+' — '+size(f.size);$('#err').innerHTML=''}catch(x){e.target.value='';$('#fi').textContent='';$('#err').innerHTML=`<div class="errb">${esc(x.message)}</div>`}};
+  $('#hf').onchange=e=>{const f=e.target.files[0];F.htmlFile=null;if(!f)return;if(!/\.html?$/i.test(f.name)){e.target.value='';$('#err').innerHTML='<div class="errb">Lütfen .html veya .htm dosyası seç</div>';return}F.htmlFile=f;$('#hfi').textContent='✓ '+f.name+' — '+size(f.size);$('#err').innerHTML=''};
+  const af=$('#af');if(af)af.onchange=async e=>{const f=e.target.files[0];F.apkFile=null;if(!f)return;
+    try{if(!/\.apk$/i.test(f.name))throw new Error('Lütfen gerçek bir .apk dosyası seç');
+      const h=new Uint8Array(await f.slice(0,4).arrayBuffer());if(h[0]!==0x50||h[1]!==0x4b)throw new Error('Bu geçerli bir APK değil');
+      F.apkFile=f;$('#afi').textContent='✓ '+f.name+' — '+size(f.size);$('#err').innerHTML='';
+    }catch(x){e.target.value='';$('#afi').textContent='';$('#err').innerHTML=`<div class="errb">${esc(x.message)}</div>`}};
+  $('#i').onchange=async e=>{const f=e.target.files[0];F.icon=null;if(!f)return;
+    try{const b=await createImageBitmap(f),s=Math.min(1,192/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);F.icon=c.toDataURL('image/webp',.85);$('#ip').innerHTML=`<img class="pv" src="${F.icon}">`}catch{$('#err').innerHTML='<div class="errb">Bu resim açılamadı</div>'}};
+}
+async function saveApp(){
+  const er=m=>$('#err').innerHTML=`<div class="errb">${esc(m)}</div>`,old=F.rec,name=$('#n').value.trim();
+  if(!isPrivileged())return er('Admin girişi gerekli');if(old&&!canManageApp(old))return er('Bu oyunu düzenleme yetkin yok');if(!name)return er('Uygulama adı gerekli');
+  const rec=old?{...old}:{id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2),ts:Date.now(),downloads:0,published:true,featured:false,ownerEmail:isOwner()?'__OWNER__':myEmail()};
+  const selectedCats=[...document.querySelectorAll('.catPick:checked')].map(x=>x.value);if(!selectedCats.length)return er('En az bir kategori seç');Object.assign(rec,{name,cats:selectedCats,cat:selectedCats[0],ver:$('#vv').value.trim()||'1.0',desc:$('#d').value.trim(),upd:Date.now()});if(F.icon)rec.icon=F.icon;
+  if(F.mode==='file'){if(F.file){rec.kind='file';rec.blob=F.file;rec.size=F.file.size;delete rec.url}else if(!old||old.kind!=='file')return er('Bir APK dosyası seç')}
+  else if(F.mode==='htmlfile'){if(F.htmlFile){rec.kind='html';rec.blob=F.htmlFile;rec.size=F.htmlFile.size;delete rec.url}else if(!old||old.kind!=='html')return er('Bir HTML dosyası seç')}
+  else if(F.mode==='html'){const code=$('#htmlcode').value;if(!code.trim())return er('HTML kodunu yapıştır');const blob=new Blob([code],{type:'text/html;charset=utf-8'});rec.kind='html';rec.blob=blob;rec.size=blob.size;delete rec.url}
+  else{const u=$('#u').value.trim();if(!/^https:\/\/\S+$/i.test(u))return er('https:// ile başlayan geçerli bir bağlantı gir');rec.kind='link';rec.url=u;delete rec.blob;delete rec.size}
+  if((F.mode==='htmlfile'||F.mode==='html')&&F.apkFile){rec.apkBlob=F.apkFile;rec.apkSize=F.apkFile.size}
+  $('#save').disabled=true;
+  try{await dbPut(rec);if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});closeSheet();toast(old?'Kaydedildi ✓':'Uygulama eklendi ve yayınlandı ✓','ok');boot('#/admin')}
+  catch(e){$('#save').disabled=false;er(e&&e.name==='QuotaExceededError'?'Telefonda yeterli depolama alanı yok':'Kaydedilemedi: '+(e.message||e))}
+}
+async function patch(id,ch){const a=apps.find(x=>x.id===id);if(!a||!canManageApp(a))return toast('Bu oyunda değişiklik yapma yetkin yok','err');try{await dbPut({...a,...ch});boot()}catch(e){toast(e.message,'err')}}
+async function removeApp(id){const a=apps.find(x=>x.id===id);if(!a||!canManageApp(a))return toast('Bu oyunu silme yetkin yok','err');if(!confirm(`"${a.name}" kalıcı olarak silinsin mi?`))return;try{await dbDel(id);toast('Silindi','ok');boot('#/admin')}catch(e){toast(e.message,'err')}}
+function catAdd(){const n=$('#nc').value.trim().slice(0,40),c=cats();if(!n)return;if(c.includes(n))return toast('Bu kategori zaten var','err');lsSet('hyr_cats',[...c,n]);draw()}
+function catEdit(i){const c=cats(),n=prompt('Yeni ad',c[i]);if(!n||!n.trim())return;const nn=n.trim().slice(0,40);if(c.includes(nn)&&nn!==c[i])return toast('Bu ad zaten var','err');
+  const old=c[i];c[i]=nn;lsSet('hyr_cats',c);Promise.all(apps.filter(a=>appCats(a).includes(old)).map(a=>{const next=appCats(a).map(x=>x===old?nn:x);return dbPut({...a,cats:next,cat:next[0]||''})})).then(()=>boot())}
+async function catDel(i){const c=cats(),old=c[i];if(!confirm('“'+old+'” kategorisi silinsin mi? Bu kategoriye bağlı oyunlardan da kaldırılacak.'))return;c.splice(i,1);lsSet('hyr_cats',c);await Promise.all(apps.filter(a=>appCats(a).includes(old)).map(a=>{const next=appCats(a).filter(x=>x!==old);return dbPut({...a,cats:next,cat:next[0]||''})}));if(selCat===old)selCat='';await boot('#/admin');toast('Kategori silindi','ok')}
+
+boot(location.hash||'#/home').then(restoreBundledBackup);
+</script>
+</body>
+</html>
